@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Events{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Events</h1>
+        <a href="{{ path('event_new') }}" class="btn btn-primary">Create New Event</a>
+    </div>
+
+    <div class="row">
+        {% for event in events %}
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ event.title }}</h5>
+                        <p class="card-text">
+                            <strong>Description:</strong> {{ event.description }}<br>
+                            <strong>Venue:</strong> {{ event.venue.name }}<br>
+                            <strong>Start:</strong> {{ event.startDate|date('Y-m-d H:i') }}<br>
+                            <strong>End:</strong> {{ event.endDate|date('Y-m-d H:i') }}<br>
+                            <strong>Price:</strong> ${{ event.price }}<br>
+                            <strong>Max Attendees:</strong> {{ event.maxAttendees }}<br>
+                            <strong>Status:</strong> {{ event.status }}
+                        </p>
+                        <div class="btn-group" role="group">
+                            <a href="{{ path('event_show', {'id': event.id}) }}" class="btn btn-info btn-sm">View</a>
+                            <a href="{{ path('event_edit', {'id': event.id}) }}" class="btn btn-warning btn-sm">Edit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No events found. <a href="{{ path('event_new') }}">Create your first event!</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

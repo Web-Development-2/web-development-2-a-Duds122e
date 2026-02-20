@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>{{ event.title }}</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Description:</strong> {{ event.description }}</p>
+                    <p><strong>Venue:</strong> {{ event.venue.name }} ({{ event.venue.address }})</p>
+                    <p><strong>Start Date:</strong> {{ event.startDate|date('Y-m-d H:i') }}</p>
+                    <p><strong>End Date:</strong> {{ event.endDate|date('Y-m-d H:i') }}</p>
+                    <p><strong>Price:</strong> ${{ event.price }}</p>
+                    <p><strong>Max Attendees:</strong> {{ event.maxAttendees }}</p>
+                    <p><strong>Status:</strong> {{ event.status }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{{ path('event_edit', {'id': event.id}) }}" class="btn btn-warning btn-block mb-2">Edit Event</a>
+                    {{ include('event/_delete_form.html.twig') }}
+                    <a href="{{ path('event_index') }}" class="btn btn-secondary btn-block">Back to list</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

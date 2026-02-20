@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Event{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Edit Event</h3>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form) }}
+                    <div class="mb-3">
+                        {{ form_label(form.title) }}
+                        {{ form_widget(form.title, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.title) }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form_label(form.description) }}
+                        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+                        {{ form_errors(form.description) }}
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.startDate) }}
+                            {{ form_widget(form.startDate, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.startDate) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.endDate) }}
+                            {{ form_widget(form.endDate, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.endDate) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.price) }}
+                            {{ form_widget(form.price, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.price) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.maxAttendees) }}
+                            {{ form_widget(form.maxAttendees, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.maxAttendees) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.status) }}
+                            {{ form_widget(form.status, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.status) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_label(form.venue) }}
+                            {{ form_widget(form.venue, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.venue) }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <a href="{{ path('event_index') }}" class="btn btn-secondary">Back to list</a>
+                    </div>
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

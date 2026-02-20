@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('venue_delete', {'id': venue.id}) }}" onsubmit="return confirm('Are you sure you want to delete this venue?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ venue.id) }}">
+    <button type="submit" class="btn btn-danger btn-block">Delete Venue</button>
+</form>

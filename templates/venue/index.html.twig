@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Venues{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Venues</h1>
+        <a href="{{ path('venue_new') }}" class="btn btn-primary">Create New Venue</a>
+    </div>
+
+    <div class="row">
+        {% for venue in venues %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ venue.name }}</h5>
+                        <p class="card-text">
+                            <strong>Address:</strong> {{ venue.address }}<br>
+                            <strong>Capacity:</strong> {{ venue.capacity }}
+                        </p>
+                        <div class="btn-group" role="group">
+                            <a href="{{ path('venue_show', {'id': venue.id}) }}" class="btn btn-info btn-sm">View</a>
+                            <a href="{{ path('venue_edit', {'id': venue.id}) }}" class="btn btn-warning btn-sm">Edit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No venues found. <a href="{{ path('venue_new') }}">Create your first venue!</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

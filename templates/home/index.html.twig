@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home - Venue & Event Management{% endblock %}
+
+{% block body %}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="jumbotron bg-light p-5 rounded">
+                <h1 class="display-4">Welcome to Venue & Event Management</h1>
+                <p class="lead">Manage your venues and events with ease. Create, update, and track events at various venues.</p>
+                <hr class="my-4">
+                <p>Use the navigation menu to manage venues and events, or access the REST API for programmatic access.</p>
+                <a class="btn btn-primary btn-lg" href="{{ path('venue_index') }}" role="button">Manage Venues</a>
+                <a class="btn btn-secondary btn-lg ms-2" href="{{ path('event_index') }}" role="button">Manage Events</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Quick Stats</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Venues:</strong> {{ venues|length }}</p>
+                    <p><strong>Total Events:</strong> {{ events|length }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>API Access</h3>
+                </div>
+                <div class="card-body">
+                    <p>Access our REST API at <code>/api</code></p>
+                    <p>Available endpoints:</p>
+                    <ul>
+                        <li>GET /api/venues - List all venues</li>
+                        <li>GET /api/events - List all events</li>
+                        <li>POST /api/register - Register new user</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -34,13 +34,17 @@
                     <h3>API Access</h3>
                 </div>
                 <div class="card-body">
-                    <p>Access our REST API at <code>/api</code></p>
+                    <p>Access our JWT-protected REST API at <code>/api</code></p>
                     <p>Available endpoints:</p>
                     <ul>
-                        <li>GET /api/venues - List all venues</li>
-                        <li>GET /api/events - List all events</li>
+                        <li>POST /api/login - Authenticate and get JWT token</li>
                         <li>POST /api/register - Register new user</li>
+                        <li>GET /api/venues - List all venues (JWT required)</li>
+                        <li>GET /api/events - List all events (JWT required)</li>
+                        <li>GET /api/users - List all users (JWT required)</li>
+                        <li>GET /api/me - Get current user info (JWT required)</li>
                     </ul>
+                    <p><strong>Authentication:</strong> Include <code>Authorization: Bearer &lt;token&gt;</code> header for protected endpoints</p>
                 </div>
             </div>
         </div>
